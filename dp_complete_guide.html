@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Dynamic Programming Guide - Infosys Specialist Programmer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
+        header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        nav { background: #f8f9fa; padding: 20px; border-bottom: 3px solid #667eea; position: sticky; top: 0; z-index: 100; }
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        nav a { text-decoration: none; color: #2a5298; padding: 10px 20px; border-radius: 8px; background: white; border: 2px solid #667eea; transition: all 0.3s; font-weight: 600; }
+        nav a:hover { background: #667eea; color: white; transform: translateY(-2px); }
+        .content { padding: 40px; }
+        section { margin-bottom: 50px; }
+        h2 { color: #1e3c72; font-size: 2em; margin-bottom: 20px; border-left: 5px solid #667eea; padding-left: 15px; }
+        h3 { color: #2a5298; font-size: 1.5em; margin: 25px 0 15px; }
+        h4 { color: #667eea; font-size: 1.2em; margin: 20px 0 10px; }
+        .concept-box { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #667eea; }
+        .tip-box { background: #e7f3ff; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #0066cc; }
+        .warning-box { background: #fff3cd; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #ffc107; }
+        .code-block { background: #282c34; color: #abb2bf; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 15px 0; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.5; }
+        .problem-card { background: white; padding: 25px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 5px solid #667eea; }
+        .difficulty { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em; margin-bottom: 10px; }
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+        .complexity { background: #e7f3ff; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: 'Courier New', monospace; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #ddd; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        footer { background: #1e3c72; color: white; text-align: center; padding: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Complete Dynamic Programming Mastery</h1>
+            <p>Comprehensive Guide for Infosys Specialist Programmer - C++</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#fundamentals">Fundamentals</a></li>
+                <li><a href="#patterns">Patterns</a></li>
+                <li><a href="#cheatsheet">Cheatsheet</a></li>
+                <li><a href="#problems">Problems</a></li>
+            </ul>
+        </nav>
+        
+        <div class="content">
+            <section id="intro">
+                <h2>📚 What is Dynamic Programming?</h2>
+                <div class="concept-box">
+                    <p><strong>Dynamic Programming (DP)</strong> solves complex problems by breaking them into simpler subproblems and storing results to avoid redundant computations.</p>
+                    <p><strong>Key Properties:</strong></p>
+                    <ol>
+                        <li><strong>Optimal Substructure:</strong> Optimal solution contains optimal solutions to subproblems</li>
+                        <li><strong>Overlapping Subproblems:</strong> Same subproblems solved repeatedly</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <section id="fundamentals">
+                <h2>🎯 DP Fundamentals</h2>
+                
+                <h3>Approach 1: Memoization (Top-Down)</h3>
+                <div class="code-block">// Fibonacci - Memoization
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int fib(int n, vector&lt;int&gt;&amp; dp) {
+    if (n <= 1) return n;
+    if (dp[n] != -1) return dp[n];
+    return dp[n] = fib(n-1, dp) + fib(n-2, dp);
+}
+
+int main() {
+    int n = 10;
+    vector&lt;int&gt; dp(n+1, -1);
+    cout &lt;&lt; fib(n, dp);
+    return 0;
+}</div>
+                
+                <h3>Approach 2: Tabulation (Bottom-Up)</h3>
+                <div class="code-block">// Fibonacci - Tabulation
+int fib(int n) {
+    if (n <= 1) return n;
+    vector&lt;int&gt; dp(n+1);
+    dp[0] = 0; dp[1] = 1;
+    
+    for (int i = 2; i <= n; i++) {
+        dp[i] = dp[i-1] + dp[i-2];
+    }
+    return dp[n];
+}</div>
+                
+                <h3>Approach 3: Space Optimized</h3>
+                <div class="code-block">// Fibonacci - Space Optimized O(1)
+int fib(int n) {
+    if (n <= 1) return n;
+    int prev2 = 0, prev1 = 1;
+    
+    for (int i = 2; i <= n; i++) {
+        int curr = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}</div>
+            </section>
+            
+            <section id="patterns">
+                <h2>🎨 Common DP Patterns</h2>
+                
+                <h3>Pattern 1: 1D DP - Climbing Stairs</h3>
+                <div class="code-block">// Can climb 1 or 2 steps at a time
+int climbStairs(int n) {
+    if (n <= 2) return n;
+    int prev2 = 1, prev1 = 2;
+    
+    for (int i = 3; i <= n; i++) {
+        int curr = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}</div>
+                
+                <h3>Pattern 2: 2D DP - Unique Paths</h3>
+                <div class="code-block">// Count paths in m×n grid (right & down only)
+int uniquePaths(int m, int n) {
+    vector&lt;vector&lt;int&gt;&gt; dp(m, vector&lt;int&gt;(n, 1));
+    
+    for (int i = 1; i < m; i++) {
+        for (int j = 1; j < n; j++) {
+            dp[i][j] = dp[i-1][j] + dp[i][j-1];
+        }
+    }
+    return dp[m-1][n-1];
+}</div>
+                
+                <h3>Pattern 3: 0/1 Knapsack</h3>
+                <div class="code-block">// Classic Knapsack Problem
+int knapsack(int W, vector&lt;int&gt;&amp; wt, vector&lt;int&gt;&amp; val) {
+    int n = wt.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n, vector&lt;int&gt;(W+1, 0));
+    
+    // Base case
+    for (int w = wt[0]; w <= W; w++) {
+        dp[0][w] = val[0];
+    }
+    
+    for (int i = 1; i < n; i++) {
+        for (int w = 0; w <= W; w++) {
+            int notTake = dp[i-1][w];
+            int take = 0;
+            if (wt[i] <= w) {
+                take = val[i] + dp[i-1][w - wt[i]];
+            }
+            dp[i][w] = max(take, notTake);
+        }
+    }
+    return dp[n-1][W];
+}</div>
+                
+                <h3>Pattern 4: Longest Common Subsequence (LCS)</h3>
+                <div class="code-block">// LCS of two strings
+int lcs(string s1, string s2) {
+    int n = s1.size(), m = s2.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n+1, vector&lt;int&gt;(m+1, 0));
+    
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= m; j++) {
+            if (s1[i-1] == s2[j-1]) {
+                dp[i][j] = 1 + dp[i-1][j-1];
+            } else {
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1]);
+            }
+        }
+    }
+    return dp[n][m];
+}</div>
+
+                <h3>Pattern 5: Longest Increasing Subsequence (LIS)</h3>
+                <div class="code-block">// O(n²) solution
+int lengthOfLIS(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    vector&lt;int&gt; dp(n, 1);
+    int maxLen = 1;
+    
+    for (int i = 1; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            if (nums[j] < nums[i]) {
+                dp[i] = max(dp[i], dp[j] + 1);
+            }
+        }
+        maxLen = max(maxLen, dp[i]);
+    }
+    return maxLen;
+}
+
+// O(n log n) Binary Search solution
+int lengthOfLIS_Optimal(vector&lt;int&gt;&amp; nums) {
+    vector&lt;int&gt; temp;
+    temp.push_back(nums[0]);
+    
+    for (int i = 1; i < nums.size(); i++) {
+        if (nums[i] > temp.back()) {
+            temp.push_back(nums[i]);
+        } else {
+            int idx = lower_bound(temp.begin(), temp.end(), nums[i]) - temp.begin();
+            temp[idx] = nums[i];
+        }
+    }
+    return temp.size();
+}</div>
+            </section>
+            
+            <section id="cheatsheet">
+                <h2>📋 DP Cheatsheet</h2>
+                
+                <h3>Step-by-Step DP Approach</h3>
+                <table>
+                    <tr><th>Step</th><th>Action</th></tr>
+                    <tr><td>1. Identify</td><td>Check for optimal substructure & overlapping subproblems</td></tr>
+                    <tr><td>2. Define State</td><td>What does dp[i] or dp[i][j] represent?</td></tr>
+                    <tr><td>3. Recurrence</td><td>Write transition: dp[i] = f(dp[i-1], dp[i-2], ...)</td></tr>
+                    <tr><td>4. Base Case</td><td>Initialize smallest subproblems</td></tr>
+                    <tr><td>5. Order</td><td>Top-down (memo) or bottom-up (tab)?</td></tr>
+                    <tr><td>6. Optimize</td><td>Reduce space if possible</td></tr>
+                </table>
+                
+                <h3>Common Patterns Quick Reference</h3>
+                <table>
+                    <tr><th>Pattern</th><th>State</th><th>Time</th></tr>
+                    <tr><td>1D DP</td><td>dp[i] = answer at i</td><td>O(n)</td></tr>
+                    <tr><td>2D Grid</td><td>dp[i][j] = answer at (i,j)</td><td>O(m×n)</td></tr>
+                    <tr><td>0/1 Knapsack</td><td>dp[i][w] = max value</td><td>O(n×W)</td></tr>
+                    <tr><td>LCS</td><td>dp[i][j] = LCS length</td><td>O(m×n)</td></tr>
+                    <tr><td>LIS</td><td>dp[i] = LIS ending at i</td><td>O(n²) or O(n log n)</td></tr>
+                </table>
+                
+                <h3>Standard Template</h3>
+                <div class="code-block">// DP Template Structure
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+// Memoization
+int solveMemo(int n, vector&lt;int&gt;&amp; dp) {
+    if (n <= 1) return BASE_VALUE;
+    if (dp[n] != -1) return dp[n];
+    return dp[n] = solveMemo(n-1, dp) + solveMemo(n-2, dp);
+}
+
+// Tabulation
+int solveTab(int n) {
+    vector&lt;int&gt; dp(n+1);
+    dp[0] = BASE_0;
+    dp[1] = BASE_1;
+    for (int i = 2; i <= n; i++) {
+        dp[i] = dp[i-1] + dp[i-2];
+    }
+    return dp[n];
+}
+
+// Space Optimized
+int solveOptimized(int n) {
+    if (n <= 1) return BASE_VALUE;
+    int prev2 = BASE_0, prev1 = BASE_1;
+    for (int i = 2; i <= n; i++) {
+        int curr = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}</div>
+            </section>
+            
+            <section id="problems">
+                <h2>💪 Practice Problems</h2>
+                
+                <div class="problem-card">
+                    <span class="difficulty easy">EASY</span>
+                    <h4>Problem 1: House Robber</h4>
+                    <p><strong>Description:</strong> Rob houses to maximize money. Cannot rob two adjacent houses.</p>
+                    <p><strong>Input:</strong> [2,7,9,3,1]  <strong>Output:</strong> 12</p>
+                    <div class="code-block">int rob(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    if (n == 1) return nums[0];
+    int prev2 = nums[0];
+    int prev1 = max(nums[0], nums[1]);
+    
+    for (int i = 2; i < n; i++) {
+        int curr = max(prev1, nums[i] + prev2);
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}</div>
+                </div>
+                
+                <div class="problem-card">
+                    <span class="difficulty medium">MEDIUM</span>
+                    <h4>Problem 2: Coin Change</h4>
+                    <p><strong>Description:</strong> Find minimum coins needed for amount.</p>
+                    <p><strong>Input:</strong> coins=[1,2,5], amount=11  <strong>Output:</strong> 3</p>
+                    <div class="code-block">int coinChange(vector&lt;int&gt;&amp; coins, int amount) {
+    vector&lt;int&gt; dp(amount + 1, amount + 1);
+    dp[0] = 0;
+    
+    for (int i = 1; i <= amount; i++) {
+        for (int coin : coins) {
+            if (coin <= i) {
+                dp[i] = min(dp[i], dp[i - coin] + 1);
+            }
+        }
+    }
+    return dp[amount] > amount ? -1 : dp[amount];
+}</div>
+                </div>
+                
+                <div class="problem-card">
+                    <span class="difficulty medium">MEDIUM</span>
+                    <h4>Problem 3: Partition Equal Subset Sum</h4>
+                    <p><strong>Description:</strong> Can array be partitioned into two equal sum subsets?</p>
+                    <p><strong>Input:</strong> [1,5,11,5]  <strong>Output:</strong> true</p>
+                    <div class="code-block">bool canPartition(vector&lt;int&gt;&amp; nums) {
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    if (total % 2 != 0) return false;
+    
+    int target = total / 2;
+    vector&lt;bool&gt; dp(target + 1, false);
+    dp[0] = true;
+    
+    for (int num : nums) {
+        for (int j = target; j >= num; j--) {
+            dp[j] = dp[j] || dp[j - num];
+        }
+    }
+    return dp[target];
+}</div>
+                </div>
+                
+                <div class="problem-card">
+                    <span class="difficulty hard">HARD</span>
+                    <h4>Problem 4: Edit Distance</h4>
+                    <p><strong>Description:</strong> Minimum operations to convert word1 to word2.</p>
+                    <p><strong>Input:</strong> word1="horse", word2="ros"  <strong>Output:</strong> 3</p>
+                    <div class="code-block">int minDistance(string word1, string word2) {
+    int m = word1.size(), n = word2.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(m + 1, vector&lt;int&gt;(n + 1, 0));
+    
+    for (int i = 0; i <= m; i++) dp[i][0] = i;
+    for (int j = 0; j <= n; j++) dp[0][j] = j;
+    
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (word1[i-1] == word2[j-1]) {
+                dp[i][j] = dp[i-1][j-1];
+            } else {
+                dp[i][j] = 1 + min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]});
+            }
+        }
+    }
+    return dp[m][n];
+}</div>
+                </div>
+                
+                <div class="problem-card">
+                    <span class="difficulty hard">HARD</span>
+                    <h4>Problem 5: Longest Palindromic Subsequence</h4>
+                    <p><strong>Description:</strong> Find length of longest palindromic subsequence.</p>
+                    <p><strong>Input:</strong> "bbbab"  <strong>Output:</strong> 4</p>
+                    <div class="code-block">int longestPalindromeSubseq(string s) {
+    int n = s.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n, vector&lt;int&gt;(n, 0));
+    
+    for (int i = 0; i < n; i++) dp[i][i] = 1;
+    
+    for (int len = 2; len <= n; len++) {
+        for (int i = 0; i < n - len + 1; i++) {
+            int j = i + len - 1;
+            if (s[i] == s[j]) {
+                dp[i][j] = 2 + dp[i+1][j-1];
+            } else {
+                dp[i][j] = max(dp[i+1][j], dp[i][j-1]);
+            }
+        }
+    }
+    return dp[0][n-1];
+}</div>
+                </div>
+                
+                <div class="warning-box">
+                    <h3>🎓 Infosys Interview Tips</h3>
+                    <ul>
+                        <li>✅ Master basic patterns: Fibonacci, Climbing Stairs, House Robber</li>
+                        <li>✅ 0/1 Knapsack variations are very common</li>
+                        <li>✅ Always optimize space when possible</li>
+                        <li>✅ Explain your approach before coding</li>
+                        <li>✅ Handle edge cases: n=0, n=1, empty arrays</li>
+                        <li>✅ State time & space complexity</li>
+                        <li>✅ Test with small examples</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <h3>📝 More Practice Problems</h3>
+                    <h4>Linear DP:</h4>
+                    <ul>
+                        <li>Jump Game I & II</li>
+                        <li>Decode Ways</li>
+                        <li>Word Break</li>
+                    </ul>
+                    <h4>2D DP:</h4>
+                    <ul>
+                        <li>Minimum Path Sum</li>
+                        <li>Triangle</li>
+                        <li>Maximal Square</li>
+                    </ul>
+                    <h4>Knapsack:</h4>
+                    <ul>
+                        <li>Target Sum</li>
+                        <li>Rod Cutting</li>
+                        <li>Subset Sum Variations</li>
+                    </ul>
+                    <h4>String DP:</h4>
+                    <ul>
+                        <li>Distinct Subsequences</li>
+                        <li>Wildcard Matching</li>
+                        <li>Interleaving String</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <h3>🚀 Keep Practicing!</h3>
+            <p>Master these concepts and ace your Infosys Specialist Programmer interview!</p>
+            <p style="margin-top: 20px;">Created for aspiring programmers | Practice makes perfect! 💪</p>
+        </footer>
+    </div>
+</body>
+</html>
